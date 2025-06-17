@@ -3,7 +3,7 @@ import { BellIcon, UserRoundIcon } from "lucide-react";
 
 const DashboardPage = () => {
   return (
-    <>
+    <div className="flex-1 overflow-auto">
       <div className="bg-primary-light h-10 shrink-0" />
       <header className="bg-primary-light sticky inset-x-0 top-0 z-50 rounded-b-4xl p-5">
         <div className="bg-primary-lighter flex items-center justify-between rounded-lg p-3">
@@ -65,7 +65,7 @@ const DashboardPage = () => {
           </div>
         </section>
       </main>
-    </>
+    </div>
   );
 };
 

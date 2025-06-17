@@ -1,5 +1,7 @@
 # Todos
 
+- Refactor list elements
+
 - Home page
 
 - Auto insurance subscription
