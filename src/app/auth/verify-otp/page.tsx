@@ -2,7 +2,7 @@ import { VerifyOtpForm } from "@/modules/auth/forms/verify-otp-form";
 
 const AuthPage = () => {
   return (
-    <div className="bg-background fixed inset-x-0 bottom-0 flex flex-col gap-5 rounded-t-3xl p-5">
+    <div className="bg-background fixed inset-x-0 bottom-0 flex flex-col gap-5 rounded-t-4xl p-5">
       <h1 className="text-2xl font-bold">Entrez le code de confirmation</h1>
       <p className="text-muted-foreground">
         Nous avons envoyé un code à 6 chiffres au +22901XXXX6410
