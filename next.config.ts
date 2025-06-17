@@ -6,6 +6,10 @@ const nextConfig: NextConfig = {
     return {
       beforeFiles: [
         {
+          source: "/",
+          destination: "/welcome/1",
+        },
+        {
           source: "/welcome",
           destination: "/welcome/1",
         },
