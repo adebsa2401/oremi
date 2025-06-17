@@ -1,0 +1,190 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model PushSubscription {
+  id        Int      @id @default(autoincrement())
+  endpoint  String   @unique
+  keys      Json
+  createdAt DateTime @default(now())
+  @@index([endpoint])
+}
+
+model Beneficiary {
+  id                String       @id @default(uuid())
+  firstName         String
+  lastName          String
+  sexe              String
+  phoneNumber       String
+  email             String?
+  adress            String
+  birthday          DateTime
+  birthPlace        String
+  idNumber          String       @unique
+  permitNumber      String?
+  permitFileUrl     String?
+  professionId      String
+  estimates         Estimate[]
+  subscriptions     Subscription[]
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+  @@index([idNumber])
+}
+
+model Zone {
+  id                String       @id @default(uuid())
+  label             String
+  slug              String?
+  description       String
+  oldId             String
+  type              String
+  isActive          Boolean
+  cars              Car[]
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+}
+
+model Statut {
+  id                String       @id @default(uuid())
+  label             String
+  slug              String?
+  description       String
+  oldId             String
+  type              String
+  isActive          Boolean
+  cars              Car[]
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+}
+
+model Car {
+  id                String       @id @default(uuid())
+  registration      String       @unique
+  brand             String
+  model             String
+  circulationDate   DateTime
+  enginePower       Int
+  frame             String
+  place             Int
+  fuel              String
+  permitDate        DateTime?
+  carAmount         Float
+  classType         String
+  carMarketValue    Float
+  zoneId            String?
+  zone              Zone?        @relation(fields: [zoneId], references: [id])
+  statutId          String?
+  statut            Statut?      @relation(fields: [statutId], references: [id])
+  estimates         Estimate[]
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+  @@index([registration])
+}
+
+model Product {
+  id                String       @id @default(uuid())
+  code              String       @unique
+  title             String
+  description       String
+  category          String
+  icon              String?
+  avenantCaution    Float
+  suspensionCaution Float
+  restartCaution    Float
+  terminationCaution Float
+  otherFileUrl      String[]
+  isActive          Boolean
+  exposeForPartner  Boolean
+  country           String
+  estimates         Estimate[]
+  reductions        Reduction[]
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+  @@index([code])
+}
+
+model Estimate {
+  id                String       @id @default(uuid())
+  reference         String       @unique
+  beneficiaryId     String
+  beneficiary       Beneficiary  @relation(fields: [beneficiaryId], references: [id])
+  carId             String
+  car               Car          @relation(fields: [carId], references: [id])
+  productId         String
+  product           Product      @relation(fields: [productId], references: [id])
+  durationType      String
+  duration          Int
+  optionnalGuaranteeId String[]
+  parseContract     Boolean
+  isActive          Boolean
+  applyAllRisque    Boolean
+  expireDate        DateTime
+  financialData     Json?
+  v1PoliceAffected  String?
+  v1Id              String?
+  primeNet          Float?
+  isSelected        Boolean
+  calculValue       CalculValue?
+  subscription      Subscription?
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+  @@index([reference, beneficiaryId, carId, productId])
+}
+
+model CalculValue {
+  id                String       @id @default(uuid())
+  estimateId        String       @unique
+  estimate          Estimate     @relation(fields: [estimateId], references: [id])
+  bonus             Json
+  guarantee         Json
+  reduction         Json
+  globalPrimeData   Json
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+}
+
+model Reduction {
+  id                String       @id @default(uuid())
+  title             String
+  category          String
+  calculType        String?
+  type              String
+  isPercentage      Boolean
+  value             Float
+  baseAmount        Float?
+  startDate         DateTime
+  endDate           DateTime
+  franchise         String?
+  franchiseDesc     String?
+  franchisePercent  Float?
+  capital           Float?
+  isActive          Boolean
+  appliReduction    Boolean
+  affectAllRisk     Boolean
+  unaffectedRc      Boolean
+  productId         String
+  product           Product      @relation(fields: [productId], references: [id])
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+}
+
+model Subscription {
+  id                String       @id @default(uuid())
+  beneficiaryId     String
+  beneficiary       Beneficiary  @relation(fields: [beneficiaryId], references: [id])
+  estimateId        String?      @unique
+  estimate          Estimate?    @relation(fields: [estimateId], references: [id])
+  productType       String
+  startDate         DateTime
+  endDate           DateTime?
+  status            String
+  policyNumber      String       @unique
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+  @@index([beneficiaryId, policyNumber])
+}
