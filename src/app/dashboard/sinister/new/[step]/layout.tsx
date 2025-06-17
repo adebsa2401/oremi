@@ -42,7 +42,7 @@ const NewSinisterLayout = async ({
                 href={
                   isFirstStep
                     ? "/dashboard/sinister"
-                    : `/dashboard/sinister/${stepIndex - 1}`
+                    : `/dashboard/sinister/new/${stepIndex - 1}`
                 }
               >
                 <ArrowLeftIcon />
