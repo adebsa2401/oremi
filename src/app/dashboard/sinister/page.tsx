@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
+import Link from "next/link";
 
 const SinisterPage = () => {
   return (
@@ -25,10 +26,11 @@ const SinisterPage = () => {
         </div>
 
         <Button
+          asChild
           size="lg"
           className="w-full rounded-full"
         >
-          Déclarer un sinistre
+          <Link href="/dashboard/sinister/new">Déclarer un sinistre</Link>
         </Button>
       </main>
     </>

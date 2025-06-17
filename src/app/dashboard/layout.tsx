@@ -5,8 +5,6 @@ const DashboardLayout = ({ children }: PropsWithChildren) => {
   return (
     <div className="flex h-svh flex-col overflow-auto">
       {children}
-
-      <div className="h-24" />
       <TabsNavigation />
     </div>
   );

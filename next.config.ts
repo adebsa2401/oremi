@@ -13,6 +13,10 @@ const nextConfig: NextConfig = {
           source: "/welcome",
           destination: "/welcome/1",
         },
+        {
+          source: "/dashboard/sinister/new",
+          destination: "/dashboard/sinister/new/1",
+        },
       ],
     };
   },
