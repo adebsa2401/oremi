@@ -8,6 +8,7 @@ type Props = {
   products: React.ReactNode;
   contracts: React.ReactNode;
   form: React.ReactNode;
+  confirm: React.ReactNode;
   params: Promise<{
     step: string;
   }>;
@@ -19,6 +20,7 @@ const NewSinisterLayout = async ({
   products,
   contracts,
   form,
+  confirm,
   params,
 }: Props) => {
   const { step } = await params;
@@ -72,6 +74,7 @@ const NewSinisterLayout = async ({
         {stepIndex === 1 && products}
         {stepIndex === 2 && contracts}
         {stepIndex === 3 && form}
+        {stepIndex === 4 && confirm}
       </main>
     </div>
   );

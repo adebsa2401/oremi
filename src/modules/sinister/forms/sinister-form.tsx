@@ -164,6 +164,7 @@ export const SinisterForm = () => {
                       Ajouter les images des dégats causés
                     </p>
                     <Button
+                      type="button"
                       variant="ghost"
                       size="sm"
                       className="bg-muted text-primary text-xs"
