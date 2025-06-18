@@ -62,9 +62,12 @@ const DashboardPage = () => {
               J&apos;apprends
             </Link>
 
-            <div className="aspect-square max-h-40 w-full rounded-lg bg-[url(/images/quiz-bg-img.svg)] bg-cover bg-center bg-no-repeat px-5 py-6 font-medium">
+            <Link
+              href="/dashboard/quiz"
+              className="aspect-square max-h-40 w-full rounded-lg bg-[url(/images/quiz-bg-img.svg)] bg-cover bg-center bg-no-repeat px-5 py-6 font-medium"
+            >
               Jeux
-            </div>
+            </Link>
 
             <Link
               href="/dashboard/news"
