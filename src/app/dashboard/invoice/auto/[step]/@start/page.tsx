@@ -12,7 +12,7 @@ const AutoInvoiceStartPage = async ({ params }: Props) => {
 
   return (
     <>
-      <div className="bg-card text-card-foreground flex max-h-[75vh] flex-col items-center gap-5 overflow-auto rounded-xl border p-5 shadow-sm">
+      <div className="bg-card text-card-foreground flex max-h-[70svh] flex-col items-center gap-5 overflow-auto rounded-xl border p-5 shadow-sm">
         <div className="text-background aspect-square max-h-60 w-full rounded-lg bg-[url(/images/auto-bg-img.svg)] bg-cover bg-center bg-no-repeat px-5 py-6 font-medium">
           Assurance Automobile
         </div>

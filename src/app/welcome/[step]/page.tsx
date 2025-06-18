@@ -12,19 +12,19 @@ type Props = {
 
 const stepsContent = [
   {
-    banner: "/",
+    banner: "/images/welcome-1.jpeg",
     title: "Simplifiez votre souscription",
     description:
       "Souscrivez en quelques clics à nos différents produits d’assurance, sans charabia ni mots techniques.",
   },
   {
-    banner: "/",
+    banner: "/images/welcome-2.jpeg",
     title: "Ne Ratez Plus Aucune Echéance",
     description:
       "Soyez alerté à l’approche des échéances de vos polices d’assurance chez nous.",
   },
   {
-    banner: "/",
+    banner: "/images/welcome-3.jpeg",
     title: "Gérez vos Sinistres en Toute Simplicité",
     description:
       "Déclarez vos sinistres et suivez vos remboursements sans vous déplacer.",
@@ -52,7 +52,7 @@ const WelcomePage = async ({ params }: Props) => {
   return (
     <main className="flex h-svh flex-col items-center justify-between gap-8 overflow-auto px-10 py-10">
       <div className="flex w-full flex-col items-center gap-8">
-        <div className="relative h-10 w-40">
+        <div className="relative size-24">
           <Image
             fill
             src="/images/logo-app.png"
@@ -62,7 +62,13 @@ const WelcomePage = async ({ params }: Props) => {
         </div>
 
         <div className="flex w-full flex-col items-center gap-5">
-          <div className="bg-primary relative aspect-square max-h-96 w-full rounded-xl" />
+          <div className="bg-primary relative aspect-square max-h-96 w-full overflow-hidden rounded-xl">
+            <Image
+              fill
+              src={content.banner}
+              alt="Banner"
+            />
+          </div>
           <div className="flex items-center gap-2">
             {Array.from(stepsContent).map(({ title }, index) => (
               <span
