@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const SinisterProductsPage = () => {
   return (
     <div className="bg-card text-card-foreground flex max-h-[80vh] flex-col items-center gap-5 overflow-auto rounded-xl border p-5 shadow-sm">
@@ -11,10 +13,13 @@ const SinisterProductsPage = () => {
       </div>
 
       <div className="flex w-full flex-col gap-3">
-        <div className="text-background flex aspect-video max-h-32 w-full flex-col justify-end rounded-lg bg-[url(/images/auto-bg-img.svg)] bg-cover bg-center bg-no-repeat px-5 py-6">
+        <Link
+          href="/dashboard/sinister/new/2"
+          className="text-background flex aspect-video max-h-32 w-full flex-col justify-end rounded-lg bg-[url(/images/auto-bg-img.svg)] bg-cover bg-center bg-no-repeat px-5 py-6"
+        >
           <span className="font-medium">Voiture</span>
           <span className="text-sm">(1 Police active)</span>
-        </div>
+        </Link>
 
         <div className="aspect-video max-h-32 w-full rounded-lg bg-[url(/images/moto-bg-img.svg)] bg-cover bg-center bg-no-repeat px-5 py-6 font-medium">
           Moto

@@ -16,13 +16,23 @@ import {
   InputOTPSlot,
 } from "@/components/ui/input-otp";
 import { REGEXP_ONLY_DIGITS } from "input-otp";
+import { useRouter } from "next/navigation";
+import { useCallback } from "react";
 
 export const VerifyOtpForm = () => {
   const form = useForm();
+  const router = useRouter();
+
+  const handleSubmit = useCallback(() => {
+    router.push("/dashboard");
+  }, [router]);
 
   return (
     <Form {...form}>
-      <form className="space-y-5">
+      <form
+        className="space-y-5"
+        onSubmit={form.handleSubmit(handleSubmit)}
+      >
         <FormField
           control={form.control}
           name="phone"
@@ -51,8 +61,9 @@ export const VerifyOtpForm = () => {
           )}
         />
 
-        <div className="text-muted-foreground text-center">
-          Renvoyer dans <span className="text-primary font-bold">00:58</span>
+        <div className="text-muted-foreground text-center text-sm">
+          Code not reçu ?{" "}
+          <span className="text-primary font-semibold">Renvoyer le code</span>
         </div>
 
         <Button

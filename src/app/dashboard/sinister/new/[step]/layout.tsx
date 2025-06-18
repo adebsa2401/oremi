@@ -1,29 +1,37 @@
-import { PropsWithChildren } from "react";
 import { notFound } from "next/navigation";
 import { ArrowLeftIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
-type Props = PropsWithChildren<{
+type Props = {
   products: React.ReactNode;
   contracts: React.ReactNode;
+  form: React.ReactNode;
+  confirm: React.ReactNode;
+  sent: React.ReactNode;
   params: Promise<{
     step: string;
   }>;
-}>;
+};
 
 const NewSinisterLayout = async ({
   products,
   contracts,
-  children,
+  form,
+  confirm,
+  sent,
   params,
 }: Props) => {
   const { step } = await params;
 
   const stepIndex = Number(step);
 
-  if (isNaN(stepIndex) || stepIndex < 1 || stepIndex > 3) {
+  const stepsNodes = [products, contracts, form, confirm, sent];
+
+  const numSteps = stepsNodes.length;
+
+  if (isNaN(stepIndex) || stepIndex < 1 || stepIndex > numSteps) {
     notFound();
   }
 
@@ -42,7 +50,7 @@ const NewSinisterLayout = async ({
                 href={
                   isFirstStep
                     ? "/dashboard/sinister"
-                    : `/dashboard/sinister/${stepIndex - 1}`
+                    : `/dashboard/sinister/new/${stepIndex - 1}`
                 }
               >
                 <ArrowLeftIcon />
@@ -51,7 +59,7 @@ const NewSinisterLayout = async ({
           </div>
 
           <div className="flex flex-1 items-center gap-2">
-            {Array.from({ length: 3 }).map((_, index) => (
+            {Array.from({ length: numSteps }).map((_, index) => (
               <span
                 key={index}
                 className={cn("bg-primary h-1 flex-1 rounded-full", {
@@ -67,9 +75,7 @@ const NewSinisterLayout = async ({
 
       <main className="relative flex-1 px-5">
         <div className="bg-primary-light absolute inset-x-0 top-0 -z-50 h-20 shrink-0 rounded-b-4xl" />
-        {stepIndex === 1 && products}
-        {stepIndex === 2 && contracts}
-        {stepIndex === 3 && children}
+        {stepsNodes[stepIndex - 1]}
       </main>
     </div>
   );
