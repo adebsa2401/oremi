@@ -66,9 +66,12 @@ const DashboardPage = () => {
               Jeux
             </div>
 
-            <div className="text-background aspect-square max-h-40 w-full rounded-lg bg-[url(/images/news-bg-img.svg)] bg-cover bg-center bg-no-repeat px-5 py-6 font-medium">
+            <Link
+              href="/dashboard/news"
+              className="text-background aspect-square max-h-40 w-full rounded-lg bg-[url(/images/news-bg-img.svg)] bg-cover bg-center bg-no-repeat px-5 py-6 font-medium"
+            >
               Actualités
-            </div>
+            </Link>
           </div>
         </section>
       </main>
