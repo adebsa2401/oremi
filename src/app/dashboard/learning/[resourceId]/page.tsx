@@ -1,4 +1,3 @@
-import { Fragment } from "react";
 import Image from "next/image";
 
 const LearningResourcePage = () => {
@@ -8,7 +7,6 @@ const LearningResourcePage = () => {
         <h1 className="text-primary text-center text-lg font-bold">
           Comment déclarer un sinistre ?
         </h1>
-
         <div className="relative aspect-square max-h-60 w-full overflow-hidden rounded-lg">
           <Image
             fill
@@ -16,20 +14,58 @@ const LearningResourcePage = () => {
             alt="Resource's image"
           />
         </div>
+        <p>
+          Pour déclarer un sinistre à votre assurance, contactez rapidement
+          votre assureur, de préférence par lettre recommandée avec accusé de
+          réception, ou en utilisant les canaux en ligne ou par téléphone
+          proposés par votre assureur. Il est important de respecter les délais
+          de déclaration stipulés dans votre contrat.
+        </p>
 
-        {Array.from({ length: 3 }).map((_, index) => (
-          <Fragment key={index}>
-            <p className="text-lg">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
-              eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut
-              enim ad minim veniam, quis nostrud exercitation ullamco laboris
-              nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in
-              reprehenderit in voluptate velit esse cillum dolore eu fugiat
-              nulla pariatur. Excepteur sint occaecat cupidatat non proident,
-              sunt in culpa qui officia deserunt mollit anim id est laborum.
-            </p>
-          </Fragment>
-        ))}
+        <p className="w-full">Étapes à suivre :</p>
+
+        <p>
+          1. Contactez votre assureur: Prévenez votre assureur dès que vous
+          constatez un sinistre. Vous pouvez le faire par téléphone, en ligne
+          (si votre assureur le permet), ou par courrier. Si vous optez pour un
+          courrier, privilégiez une lettre recommandée avec accusé de réception
+          pour avoir une preuve de votre envoi et de la date de réception par
+          l&apos;assureur.
+        </p>
+        <p>
+          2. Rassemblez les documents nécessaires: Constituez un dossier avec
+          toutes les informations relatives au sinistre : Votre contrat
+          d&apos;assurance: Ayez votre numéro de contrat sous la main. La
+          description détaillée du sinistre: Date, heure, lieu, circonstances,
+          et nature des dommages. Des photos et vidéos: Documentez les dégâts
+          avec des photos ou des vidéos, si possible. Les éventuels devis,
+          factures, et procès-verbaux: Si vous avez des factures pour les biens
+          endommagés ou un procès-verbal de police en cas de vol, joignez-les à
+          votre déclaration.
+        </p>
+        <p>
+          3. Respectez les délais: Consultez votre contrat pour connaître les
+          délais de déclaration spécifiques à votre sinistre. En général, il
+          faut déclarer un sinistre dans les 5 jours ouvrés, mais ce délai peut
+          être plus court pour les vols (2 jours) ou plus long pour les
+          catastrophes naturelles (10 jours après la publication de
+          l&apos;arrêté).
+        </p>
+        <p>
+          4. Suivez l&apos;évolution de votre dossier: Après la déclaration,
+          vous recevrez un accusé de réception et votre assureur vous informera
+          de la suite de la procédure, notamment si un expert doit être mandaté
+          pour évaluer les dommages. Informations importantes à fournir: Vos
+          coordonnées complètes. Le numéro de votre contrat d&apos;assurance. La
+          date, l&apos;heure, le lieu et les circonstances du sinistre. La
+          description des dommages matériels et/ou corporels. L&apos;état
+          estimatif des biens endommagés ou détruits. Les coordonnées des
+          éventuels tiers impliqués ou témoins. En cas de retard: Si vous
+          dépassez les délais de déclaration, vous devrez expliquer les raisons
+          de ce retard à votre assureur. Il est possible que votre assureur
+          prononce une déchéance de garantie, ce qui pourrait vous priver
+          d&apos;une indemnisation.
+        </p>
       </div>
     </div>
   );

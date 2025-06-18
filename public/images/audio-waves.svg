@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Calque_1" data-name="Calque 1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 2267.72 2267.72">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #fff;
+      }
+
+      .cls-2 {
+        fill: #faf9f0;
+        opacity: .52;
+      }
+
+      .cls-3 {
+        clip-path: url(#clippath-1);
+      }
+
+      .cls-4 {
+        fill: #35ac5b;
+      }
+
+      .cls-5 {
+        clip-path: url(#clippath);
+      }
+
+      .cls-6 {
+        fill: none;
+      }
+    </style>
+    <clipPath id="clippath">
+      <rect class="cls-6" x="2364.91" y="-2886.6" width="2867.44" height="2280.92"/>
+    </clipPath>
+    <clipPath id="clippath-1">
+      <rect class="cls-6" x="-2712.36" y="-83.72" width="2665.01" height="2414.47"/>
+    </clipPath>
+  </defs>
+  <g class="cls-5">
+    <ellipse class="cls-2" cx="3201.18" cy="-223.49" rx="1378.46" ry="942.63"/>
+  </g>
+  <g class="cls-3">
+    <circle class="cls-4" cx="-618.83" cy="1922.65" r="814.59"/>
+  </g>
+  <g>
+    <rect class="cls-1" x="220.28" y="850.81" width="62.36" height="576.81"/>
+    <rect class="cls-1" x="806" y="850.81" width="62.36" height="576.81"/>
+    <rect class="cls-1" x="952.42" y="924.86" width="62.36" height="428.71"/>
+    <rect class="cls-1" x="1538.14" y="850.81" width="62.36" height="576.81"/>
+    <rect class="cls-1" x="1684.57" y="924.86" width="62.36" height="428.71"/>
+    <rect class="cls-1" x="73.85" y="1026.19" width="62.36" height="226.05"/>
+    <rect class="cls-1" x="2123.85" y="1026.19" width="62.36" height="226.05"/>
+    <rect class="cls-1" x="366.71" y="737.79" width="62.36" height="802.85"/>
+    <rect class="cls-1" x="659.57" y="737.79" width="62.36" height="802.85"/>
+    <rect class="cls-1" x="513.14" y="644.26" width="62.36" height="989.92"/>
+    <rect class="cls-1" x="1098.85" y="737.79" width="62.36" height="802.85"/>
+    <rect class="cls-1" x="1391.71" y="737.79" width="62.36" height="802.85"/>
+    <rect class="cls-1" x="1977.42" y="850.81" width="62.36" height="576.81"/>
+    <rect class="cls-1" x="1830.99" y="737.79" width="62.36" height="802.85"/>
+    <rect class="cls-1" x="1245.28" y="644.26" width="62.36" height="989.92"/>
+  </g>
+</svg>
