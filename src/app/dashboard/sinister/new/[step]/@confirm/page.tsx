@@ -37,17 +37,19 @@ const SinisterConfirmPage = async ({ params }: Props) => {
           </p>
         </div>
 
-        <div className="mt-10 space-x-2">
+        <div className="mt-10 flex flex-wrap-reverse items-center justify-center gap-2">
           <Button
             asChild
             variant="ghost"
             size="lg"
+            className="flex-1"
           >
             <Link href="/dashboard/sinister">Annuler</Link>
           </Button>
           <Button
             asChild
             size="lg"
+            className="flex-1"
           >
             <Link href={`/dashboard/sinister/new/${Number(step) + 1}`}>
               Oui, je confirme

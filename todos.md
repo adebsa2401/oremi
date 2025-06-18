@@ -2,7 +2,7 @@
 
 - Auto invoice recap step
 
-- Home page
+- Home page banner images
 
 - Auto insurance subscription
 
