@@ -9,25 +9,29 @@ type Props = {
   contracts: React.ReactNode;
   form: React.ReactNode;
   confirm: React.ReactNode;
+  sent: React.ReactNode;
   params: Promise<{
     step: string;
   }>;
 };
-
-const NUM_STEPS = 5;
 
 const NewSinisterLayout = async ({
   products,
   contracts,
   form,
   confirm,
+  sent,
   params,
 }: Props) => {
   const { step } = await params;
 
   const stepIndex = Number(step);
 
-  if (isNaN(stepIndex) || stepIndex < 1 || stepIndex > NUM_STEPS) {
+  const stepsNodes = [products, contracts, form, confirm, sent];
+
+  const numSteps = stepsNodes.length;
+
+  if (isNaN(stepIndex) || stepIndex < 1 || stepIndex > numSteps) {
     notFound();
   }
 
@@ -55,7 +59,7 @@ const NewSinisterLayout = async ({
           </div>
 
           <div className="flex flex-1 items-center gap-2">
-            {Array.from({ length: NUM_STEPS }).map((_, index) => (
+            {Array.from({ length: numSteps }).map((_, index) => (
               <span
                 key={index}
                 className={cn("bg-primary h-1 flex-1 rounded-full", {
@@ -71,10 +75,7 @@ const NewSinisterLayout = async ({
 
       <main className="relative flex-1 px-5">
         <div className="bg-primary-light absolute inset-x-0 top-0 -z-50 h-20 shrink-0 rounded-b-4xl" />
-        {stepIndex === 1 && products}
-        {stepIndex === 2 && contracts}
-        {stepIndex === 3 && form}
-        {stepIndex === 4 && confirm}
+        {stepsNodes[stepIndex - 1]}
       </main>
     </div>
   );

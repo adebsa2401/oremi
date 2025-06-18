@@ -1,7 +1,13 @@
+"use client";
+
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
+import { useParams } from "next/navigation";
+import Link from "next/link";
 
 const SinisterConfirmPage = () => {
+  const { step } = useParams<{ step: string }>();
+
   return (
     <div className="bg-card text-card-foreground flex max-h-[80vh] flex-col items-center gap-5 overflow-auto rounded-xl border p-5 shadow-sm">
       <div className="flex flex-col items-center gap-2">
@@ -30,12 +36,20 @@ const SinisterConfirmPage = () => {
 
         <div className="mt-10 space-y-2">
           <Button
+            asChild
             variant="ghost"
             size="lg"
           >
-            Annuler
+            <Link href="/dashboard/sinister">Annuler</Link>
           </Button>
-          <Button size="lg">Oui, je confirme</Button>
+          <Button
+            asChild
+            size="lg"
+          >
+            <Link href={`/dashboard/sinister/new/${Number(step) + 1}`}>
+              Oui, je confirme
+            </Link>
+          </Button>
         </div>
       </div>
     </div>
