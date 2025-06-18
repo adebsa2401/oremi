@@ -1,4 +1,3 @@
-// src/utils/web-push-config.ts
 import webPush from 'web-push';
 
 webPush.setVapidDetails(

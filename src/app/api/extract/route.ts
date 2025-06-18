@@ -1,82 +1,157 @@
-import { promises as fs } from 'fs';
-import path from 'path';
-import formidable from 'formidable';
-import { openaiConfig } from '@/lib/openai.config';
+/* eslint-disable @typescript-eslint/no-unused-vars */
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { NextRequest, NextResponse } from 'next/server';
+import formidable from 'formidable';
+import fs from 'fs/promises';
+import path from 'path';
+import { createWorker } from 'tesseract.js';
+import axios from 'axios';
+import { getExtractionPrompt } from '@/hooks/prompt';
 
-export async function POST(req: NextRequest) {
-    try {
-        const form = formidable({
-            uploadDir: path.join(process.cwd(), 'tmp'),
-            keepExtensions: true,
-            maxFileSize: 10 * 1024 * 1024,
-        });
+export const config = {
+    api: {
+        bodyParser: false,
+    },
+};
 
-        const [fields, files] = await new Promise<[formidable.Fields, formidable.Files]>((resolve, reject) => {
-            form.parse(req as any, (err, fields, files) => {
-                if (err) reject(err);
-                resolve([fields, files]);
-            });
-        });
+const SUPPORTED_MIMETYPES = ['image/jpeg', 'image/png'];
 
-        let text = fields.text?.[0];
-        const file = Array.isArray(files.file) ? files.file[0] : files.file;
+const parseForm = async (req: NextRequest): Promise<{ filePath: string; mimeType: string }> => {
+    const uploadDir = path.join(process.cwd(), 'Uploads');
+    await fs.mkdir(uploadDir, { recursive: true });
 
-        if (!text && !file) {
-            return NextResponse.json({ error: 'Fichier ou texte requis', status: 400 });
-        }
+    const formData = await req.formData();
+    const file = formData.get('file') as File;
 
-        if (file) {
-            if (!['application/pdf', 'image/jpeg', 'image/png'].includes(file.mimetype!)) {
-                await fs.unlink(file.filepath).catch(() => { });
-                return NextResponse.json({ error: 'Format non supporté', status: 400 });
-            }
-
-            text = file.filepath;
-            await fs.unlink(file.filepath).catch(() => { });
-        }
-
-        if (!text) {
-            return NextResponse.json({ error: 'Aucun texte extrait', status: 400 });
-        }
-
-        const jsonData = await structureWithChatGPT(text);
-
-        return NextResponse.json(jsonData);
-    } catch (error) {
-        console.error('Erreur:', error);
-        return NextResponse.json({ error: 'Erreur serveur', status: 500 });
+    if (!file || !file.size) {
+        throw new Error('Aucun fichier téléversé ou fichier invalide');
     }
-}
 
+    if (!SUPPORTED_MIMETYPES.includes(file.type)) {
+        throw new Error('Format de fichier non supporté. Utilisez JPEG ou PNG.');
+    }
 
-async function structureWithChatGPT(text: string, retries = 3) {
-    for (let i = 0; i < retries; i++) {
-        try {
-            const response = await openaiConfig.chat.completions.create({
-                model: 'gpt-4o',
+    const filePath = path.join(uploadDir, `${Date.now()}-${file.name}`);
+    const buffer = Buffer.from(await file.arrayBuffer());
+    await fs.writeFile(filePath, buffer);
+
+    return { filePath, mimeType: file.type };
+};
+
+const runTesseractOCR = async (filePath: string): Promise<string> => {
+    try {
+        console.log('Initializing Tesseract worker for eng+fra');
+        const worker = await createWorker({
+            langPath: 'https://tessdata.projectnaptha.com/4.0.0',
+            logger: (m) => console.log('Tesseract:', m),
+        });
+
+        console.log('Loading languages eng+fra');
+        await worker.load();
+        await worker.loadLanguage('eng+fra');
+        await worker.initialize('eng+fra');
+
+        console.log('Recognizing text from:', filePath);
+        const {
+            data: { text },
+        } = await worker.recognize(filePath);
+
+        console.log('OCR text extracted:', text.substring(0, 100) + '...');
+        await worker.terminate();
+
+        if (!text || text.trim().length < 10) {
+            throw new Error('Texte OCR trop court ou introuvable');
+        }
+
+        return text;
+    } catch (err: any) {
+        console.error('Tesseract error details:', err);
+        throw new Error(`Erreur lors de l’exécution de l’OCR: ${err.message || err}`);
+    }
+};
+
+// Fonction pour extraire les données avec Groq IA
+const runGroqExtraction = async (text: string): Promise<any> => {
+    try {
+        console.log('Sending text to Groq API:', text.substring(0, 100) + '...');
+        const prompt = getExtractionPrompt(text);
+
+        const response = await axios.post(
+            'https://api.groq.com/openai/v1/chat/completions',
+            {
                 messages: [
                     {
                         role: 'system',
-                        content: `Tu es un expert en extraction de données de cartes d’identité béninoises. Extrait les informations suivantes en JSON structuré
-                                Corrige les erreurs OCR (ex. : "199%" -> "1998", "O" -> "0"). Retourne uniquement le JSON structuré. Si une information est absente, utilise null. Texte :`,
+                        content: 'Tu es un expert en extraction de données de cartes d’identité béninoises. Extrait les informations suivantes en JSON structuré. Corrige les erreurs OCR. Si une info est manquante, mets null.',
                     },
-                    { role: 'user', content: text },
+                    {
+                        role: 'user',
+                        content: prompt,
+                    },
                 ],
-                response_format: { type: 'json_object' },
-            });
-
-            return JSON.parse(response.choices[0].message.content!);
-        } catch (error: any) {
-            if (error.status === 429 && i < retries - 1) {
-                await new Promise(resolve => setTimeout(resolve, 1000 * (i + 1)));
-                continue;
+                model: 'llama-3.3-70b-versatile',
+                temperature: 0.2,
+            },
+            {
+                headers: {
+                    Authorization: `Bearer ${process.env.GROQ_API_KEY}`,
+                    'Content-Type': 'application/json',
+                },
             }
-            console.error('Erreur ChatGPT:', error);
-            return (text);
+        );
+
+        const content = response.data.choices?.[0]?.message?.content;
+        if (!content) {
+            throw new Error('Aucune réponse valide de Groq');
         }
+
+        console.log('Groq response:', content.substring(0, 100) + '...');
+
+        return JSON.parse(content);
+    } catch (err) {
+        console.error('Groq error details:', err);
+        throw new Error('Erreur lors de l’extraction des données avec Groq');
     }
-    return (text);
+};
+
+export async function POST(req: NextRequest): Promise<NextResponse> {
+    try {
+        console.log('Entering POST handler');
+
+        if (!process.env.GROQ_API_KEY) {
+            return NextResponse.json(
+                { success: false, error: 'Clé API Groq manquante' },
+                { status: 500 }
+            );
+        }
+
+        console.log('Parsing form data');
+        const { filePath, mimeType } = await parseForm(req);
+        console.log('Form parsed:', { filePath, mimeType });
+
+        console.log('Running Tesseract OCR');
+        const text = await runTesseractOCR(filePath);
+        console.log('OCR completed');
+
+        console.log('Running Groq extraction');
+        const structuredData = await runGroqExtraction(text);
+        console.log('Extraction completed');
+
+        console.log('Cleaning up file:', filePath);
+        await fs.unlink(filePath).catch((err) => {
+            console.error('[CLEANUP ERROR]', err);
+        });
+
+        await fs.unlink(filePath).catch((err) => {
+            console.error('[CLEANUP ERROR]', err);
+        });
+
+        return NextResponse.json({ success: true, data: structuredData });
+    } catch (err: any) {
+        console.error('[ERROR]', err);
+        return NextResponse.json(
+            { success: false, error: err.message || 'Erreur lors du traitement du fichier' },
+            { status: 500 }
+        );
+    }
 }
-
-

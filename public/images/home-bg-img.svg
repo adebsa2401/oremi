@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 2267.72 2267.72">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #c6471d;
+      }
+
+      .cls-2 {
+        fill: url(#linear-gradient-2);
+      }
+
+      .cls-3 {
+        fill: #4e392c;
+      }
+
+      .cls-4 {
+        fill: #4d87a2;
+      }
+
+      .cls-5 {
+        fill: #a79e80;
+      }
+
+      .cls-6 {
+        fill: #a4c135;
+      }
+
+      .cls-7, .cls-8 {
+        fill: #a38f77;
+      }
+
+      .cls-9 {
+        stroke-width: .47px;
+      }
+
+      .cls-9, .cls-10 {
+        stroke: #765f4a;
+        stroke-miterlimit: 10;
+      }
+
+      .cls-9, .cls-10, .cls-11 {
+        fill: none;
+      }
+
+      .cls-12 {
+        fill: url(#linear-gradient-6);
+      }
+
+      .cls-13 {
+        isolation: isolate;
+      }
+
+      .cls-14 {
+        fill: #fff;
+        opacity: .32;
+      }
+
+      .cls-15 {
+        fill: #d6c8a0;
+      }
+
+      .cls-16 {
+        fill: #765f4a;
+      }
+
+      .cls-17 {
+        fill: #594838;
+      }
+
+      .cls-18 {
+        fill: #faf9f0;
+        opacity: .52;
+      }
+
+      .cls-19 {
+        clip-path: url(#clippath-1);
+      }
+
+      .cls-20 {
+        fill: #4a3b2d;
+      }
+
+      .cls-21 {
+        fill: #9fc8e2;
+      }
+
+      .cls-22 {
+        fill: #954220;
+      }
+
+      .cls-23 {
+        fill: url(#linear-gradient-5);
+      }
+
+      .cls-10 {
+        stroke-width: .5px;
+      }
+
+      .cls-24 {
+        clip-path: url(#clippath);
+      }
+
+      .cls-25 {
+        fill: url(#linear-gradient-7);
+      }
+
+      .cls-26 {
+        fill: url(#linear-gradient-3);
+      }
+
+      .cls-27 {
+        fill: url(#linear-gradient);
+      }
+
+      .cls-8 {
+        mix-blend-mode: multiply;
+      }
+
+      .cls-28 {
+        fill: url(#linear-gradient-4);
+      }
+    </style>
+    <clipPath id="clippath">
+      <rect class="cls-11" x="-135.18" y="-6.6" width="2867.44" height="2280.92"/>
+    </clipPath>
+    <linearGradient id="linear-gradient" x1="1750.62" y1="1784.86" x2="1905.9" y2="1580.06" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#599db7"/>
+      <stop offset="1" stop-color="#7dcbdb"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-2" x1="1820.6" y1="1304.44" x2="1697.13" y2="1444.08" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#653015"/>
+      <stop offset="1" stop-color="#653015" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-3" x1="1464.22" y1="2285.05" x2="1628.16" y2="2068.81" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient-4" x1="2040.07" y1="2285.05" x2="2204.02" y2="2068.8" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient-5" x1="1798.07" y1="2237.13" x2="1880.87" y2="2143.35" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient-6" x1="1791.68" y1="2198.68" x2="1791.68" y2="2140.25" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4a3b2d" stop-opacity="0"/>
+      <stop offset="1" stop-color="#4a3b2d"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-7" x1="1886.31" y1="2184.97" x2="1886.31" y2="2133.48" xlink:href="#linear-gradient-6"/>
+    <clipPath id="clippath-1">
+      <rect class="cls-11" x="2426.39" y="-13.25" width="2884.16" height="2294.22"/>
+    </clipPath>
+  </defs>
+  <g class="cls-13">
+    <g id="Calque_1" data-name="Calque 1">
+      <g class="cls-24">
+        <rect class="cls-21" x="-135.18" y="-4.72" width="2506.6" height="2280.92"/>
+        <ellipse class="cls-18" cx="238.57" cy="-29.55" rx="1197.49" ry="909.8"/>
+        <ellipse class="cls-18" cx="701.09" cy="2656.51" rx="1378.46" ry="942.63"/>
+      </g>
+      <g>
+        <g>
+          <path class="cls-6" d="m2205.79,2437.45c0-19.47,8.97-55.86,22.99-67.24-2.86-7.72-4.5-16.03-4.5-24.74,0-35.83,26.45-65.4,60.86-70.48,1.04-21.69,18.9-38.96,40.85-38.96s40.95,18.33,40.95,40.95c0,6.18-1.41,12.03-3.86,17.28,8.69,2.95,15.2,10.45,16.68,19.73.13,0,.26-.02.4-.02,22.62,0,40.95,18.33,40.95,40.95,0,7.64-2.13,14.77-5.78,20.9,6.81,6.61,11.06,15.85,11.06,26.1,0,17.46-12.3,32.03-28.71,35.55h-191.9Z"/>
+          <path class="cls-6" d="m1430.54,2437.45c0-16.53-7.62-47.42-19.52-57.08,2.43-6.55,3.82-13.61,3.82-21,0-30.42-22.45-55.52-51.67-59.83-.88-18.41-16.05-33.08-34.68-33.08s-34.76,15.56-34.76,34.76c0,5.25,1.2,10.21,3.28,14.67-7.38,2.5-12.91,8.87-14.16,16.74-.11,0-.22-.02-.34-.02-19.2,0-34.76,15.56-34.76,34.76,0,6.49,1.81,12.54,4.91,17.74-5.78,5.61-9.39,13.46-9.39,22.15,0,14.82,10.44,27.19,24.37,30.18h162.9Z"/>
+          <polygon class="cls-15" points="1320.24 2437.22 2331.74 2437.22 2331.74 1801.28 1827.42 1315.56 1320.24 1801.28 1320.24 2437.22"/>
+          <rect class="cls-5" x="1739.76" y="2093.51" width="199.28" height="343.45"/>
+          <polyline class="cls-3" points="1658.85 1504.03 2000.6 1504.03 1830.96 1335.21"/>
+          <rect class="cls-7" x="1320.74" y="1917.31" width="1011.5" height="32.55"/>
+          <polygon class="cls-8" points="1827.92 1314.8 1320.74 1800.52 1320.74 1874.75 1827.92 1389.03 2332.24 1874.75 2332.24 1800.52 1827.92 1314.8"/>
+          <rect class="cls-5" x="1727.95" y="1569.95" width="174.33" height="251.99"/>
+          <polygon class="cls-15" points="1405.8 1702.96 1535.92 1578.79 1535.92 1507.1 1405.8 1507.1 1405.8 1702.96"/>
+          <rect class="cls-7" x="1405.8" y="1507.1" width="130.12" height="28.73"/>
+          <polygon class="cls-7" points="1405.8 1648.87 1535.92 1557.89 1535.92 1594.85 1405.8 1709.36 1405.8 1648.87"/>
+          <rect class="cls-22" x="1384.48" y="1495.03" width="173.15" height="18.78"/>
+          <rect class="cls-22" x="1688.7" y="1564.63" width="853.92" height="48.88" transform="translate(1743.31 -1030.57) rotate(45)"/>
+          <rect class="cls-22" x="1119.59" y="1564.63" width="853.92" height="48.88" transform="translate(3763.76 1619.14) rotate(135)"/>
+          <rect class="cls-16" x="1740.01" y="1557.89" width="174.33" height="251.99"/>
+          <rect class="cls-17" x="1752.27" y="1568.73" width="149.81" height="230.32"/>
+          <rect class="cls-4" x="1757.15" y="1573.42" width="140.05" height="220.93"/>
+          <rect class="cls-27" x="1764.72" y="1580.48" width="124.92" height="206.81"/>
+          <rect class="cls-4" x="1811.28" y="1573.26" width="16.83" height="221.25"/>
+          <rect class="cls-4" x="1818.76" y="1565.61" width="16.83" height="137.84" transform="translate(3461.71 -192.65) rotate(90)"/>
+          <rect class="cls-16" x="1818.76" y="1566.81" width="16.83" height="234.15"/>
+          <rect class="cls-17" x="1818.76" y="1605.25" width="16.83" height="43.62"/>
+          <rect class="cls-16" x="1818.76" y="1549.66" width="16.83" height="151.81" transform="translate(3452.74 -201.62) rotate(90)"/>
+          <rect class="cls-17" x="1749.5" y="2099.18" width="179.6" height="337.79"/>
+          <rect class="cls-16" x="1763.56" y="2111.6" width="151.99" height="325.37"/>
+          <rect class="cls-22" x="1320.74" y="1901.72" width="1011.5" height="32.55"/>
+          <polygon class="cls-2" points="1831.17 1269.88 1831.17 1339.34 1679.29 1491.06 1646.21 1454.81 1831.17 1269.88"/>
+          <ellipse class="cls-1" cx="1826.49" cy="1906.4" rx="472.64" ry="2.65"/>
+          <rect class="cls-5" x="1440.28" y="2058.13" width="184.06" height="266.07"/>
+          <rect class="cls-16" x="1453.01" y="2045.4" width="184.06" height="266.07"/>
+          <rect class="cls-10" x="1434.54" y="2025.17" width="221.01" height="306.54"/>
+          <rect class="cls-9" x="1719.62" y="1546.35" width="206.83" height="286.87"/>
+          <rect class="cls-10" x="2007.79" y="2025.17" width="221.01" height="306.54"/>
+          <rect class="cls-17" x="1465.96" y="2056.84" width="158.18" height="243.18"/>
+          <rect class="cls-4" x="1471.11" y="2061.8" width="147.87" height="233.27"/>
+          <rect class="cls-26" x="1479.1" y="2069.26" width="131.89" height="218.36"/>
+          <rect class="cls-4" x="1528.26" y="2061.63" width="17.77" height="233.61"/>
+          <rect class="cls-4" x="1536.16" y="2053.55" width="17.77" height="145.54" transform="translate(3671.37 581.28) rotate(90)"/>
+          <rect class="cls-16" x="1536.16" y="2054.82" width="17.77" height="247.23"/>
+          <rect class="cls-17" x="1536.16" y="2095.41" width="17.77" height="46.06"/>
+          <rect class="cls-16" x="1536.16" y="2036.7" width="17.77" height="160.29" transform="translate(3661.89 571.8) rotate(90)"/>
+          <rect class="cls-5" x="2016.14" y="2058.13" width="184.06" height="266.07"/>
+          <rect class="cls-16" x="2028.87" y="2045.4" width="184.06" height="266.07"/>
+          <rect class="cls-17" x="2041.81" y="2056.84" width="158.18" height="243.18"/>
+          <rect class="cls-4" x="2046.97" y="2061.8" width="147.87" height="233.27"/>
+          <rect class="cls-28" x="2054.96" y="2069.26" width="131.89" height="218.36"/>
+          <rect class="cls-4" x="2104.12" y="2061.63" width="17.77" height="233.61"/>
+          <rect class="cls-4" x="2112.02" y="2053.55" width="17.77" height="145.54" transform="translate(4247.22 5.42) rotate(90)"/>
+          <rect class="cls-16" x="2112.02" y="2054.82" width="17.77" height="247.23"/>
+          <rect class="cls-17" x="2112.02" y="2095.41" width="17.77" height="46.06"/>
+          <rect class="cls-16" x="2112.02" y="2036.7" width="17.77" height="160.29" transform="translate(4237.75 -4.05) rotate(90)"/>
+          <polygon class="cls-14" points="1608.3 2233.97 1608.3 2138.49 1558.51 2138.49 1608.3 2233.97"/>
+          <polygon class="cls-14" points="1525.67 2233.97 1525.67 2138.49 1481.94 2138.49 1525.67 2233.97"/>
+          <polygon class="cls-14" points="1608.3 2104.06 1608.3 2071.19 1558.51 2071.19 1608.3 2104.06"/>
+          <polygon class="cls-14" points="1525.67 2104.06 1525.67 2071.19 1481.94 2071.19 1525.67 2104.06"/>
+          <polygon class="cls-14" points="2184 2233.97 2184 2138.49 2134.21 2138.49 2184 2233.97"/>
+          <polygon class="cls-14" points="2101.37 2233.97 2101.37 2138.49 2057.64 2138.49 2101.37 2233.97"/>
+          <polygon class="cls-14" points="2184 2104.06 2184 2071.19 2134.21 2071.19 2184 2104.06"/>
+          <polygon class="cls-14" points="2101.37 2104.06 2101.37 2071.19 2057.64 2071.19 2101.37 2104.06"/>
+          <polygon class="cls-14" points="1887.08 1741.74 1887.08 1646.25 1839.02 1646.25 1887.08 1741.74"/>
+          <polygon class="cls-14" points="1808.37 1741.74 1808.37 1646.25 1766.16 1646.25 1808.37 1741.74"/>
+          <polygon class="cls-14" points="1887.08 1616.06 1887.08 1583.18 1839.02 1583.18 1887.08 1616.06"/>
+          <polygon class="cls-14" points="1808.37 1616.06 1808.37 1583.18 1766.16 1583.18 1808.37 1616.06"/>
+          <g>
+            <g>
+              <rect class="cls-17" x="1787.4" y="2129.9" width="103.08" height="121.87"/>
+              <rect class="cls-4" x="1795.81" y="2139.84" width="86.27" height="101.99"/>
+              <rect class="cls-23" x="1799.05" y="2143.68" width="79.78" height="94.32"/>
+              <rect class="cls-4" x="1834.57" y="2139.82" width="5.06" height="102.04"/>
+              <rect class="cls-4" x="1836.41" y="2150.87" width="5.06" height="86.52" transform="translate(4033.07 355.19) rotate(90)"/>
+              <rect class="cls-17" x="1836.41" y="2139.82" width="5.06" height="102.04"/>
+              <rect class="cls-20" x="1836.41" y="2183.94" width="5.06" height="13.8"/>
+              <rect class="cls-17" x="1836.41" y="2147.53" width="5.06" height="86.52" transform="translate(4029.73 351.85) rotate(90)"/>
+            </g>
+            <polygon class="cls-12" points="1787.47 2237.35 1795.88 2237.35 1795.88 2139.81 1787.47 2129.8 1787.47 2237.35"/>
+            <polygon class="cls-25" points="1890.56 2237.35 1882.07 2237.35 1882.07 2139.81 1890.56 2129.8 1890.56 2237.35"/>
+            <polygon class="cls-14" points="1877.84 2179.46 1877.84 2144.69 1847.1 2144.69 1877.84 2179.46"/>
+            <polygon class="cls-14" points="1833.35 2179.46 1833.35 2144.69 1802.61 2144.69 1833.35 2179.46"/>
+            <polygon class="cls-14" points="1877.84 2232.21 1877.84 2197.44 1847.1 2197.44 1877.84 2232.21"/>
+            <polygon class="cls-14" points="1833.35 2232.21 1833.35 2197.44 1802.61 2197.44 1833.35 2232.21"/>
+          </g>
+        </g>
+        <line class="cls-3" x1="1917.16" y1="1335.21" x2="1745.05" y2="1504.03"/>
+      </g>
+      <g class="cls-19">
+        <ellipse class="cls-18" cx="2805.57" cy="92.74" rx="1204.47" ry="915.1"/>
+        <ellipse class="cls-18" cx="3385.61" cy="2430.93" rx="1386.5" ry="948.13"/>
+      </g>
+    </g>
+  </g>
+</svg>
