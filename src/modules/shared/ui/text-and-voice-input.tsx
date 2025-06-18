@@ -17,7 +17,7 @@ export const TextAndVoiceInput = ({
       />
       <div className="bg-primary flex flex-col gap-5 rounded-b-md p-5">
         <div className="flex items-center justify-between gap-5 rounded-full border px-3 py-2">
-          <div className="bg-primary-foreground h-0.5 flex-1" />
+          <div className="h-10 flex-1 bg-[url(/images/audio-waves.svg)]" />
           <Button
             type="button"
             variant="destructive"
@@ -28,7 +28,7 @@ export const TextAndVoiceInput = ({
           </Button>
         </div>
         <div className="flex items-center justify-between gap-5">
-          <div className="bg-primary-foreground h-0.5 flex-1" />
+          <div className="h-10 flex-1 bg-[url(/images/audio-waves.svg)]" />
           <button
             type="button"
             className="bg-secondary text-secondary-foreground active:after:bg-secondary relative inline-flex size-8 items-center justify-center rounded-full p-2 transition after:absolute after:inset-0 after:rounded-full active:scale-125 active:after:animate-ping"
