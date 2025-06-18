@@ -9,3 +9,5 @@
 - Declarer un sinistre
 
 - Learning resources page
+
+- Custom not found page
