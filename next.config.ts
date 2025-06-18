@@ -25,6 +25,10 @@ const nextConfig: NextConfig = {
           source: "/dashboard/sinister/new",
           destination: "/dashboard/sinister/new/1",
         },
+        {
+          source: "/dashboard/invoice/auto",
+          destination: "/dashboard/invoice/auto/1",
+        },
       ],
     };
   },
