@@ -30,7 +30,7 @@ export const SinisterForm = () => {
 
   return (
     <Form {...form}>
-      <form className="space-y-10">
+      <form className="w-full space-y-10">
         <div className="space-y-5">
           <h2 className="text-primary font-semibold">Détails</h2>
           <FormField

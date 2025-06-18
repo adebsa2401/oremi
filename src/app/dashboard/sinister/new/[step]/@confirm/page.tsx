@@ -1,12 +1,15 @@
-"use client";
-
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
-import { useParams } from "next/navigation";
 import Link from "next/link";
 
-const SinisterConfirmPage = () => {
-  const { step } = useParams<{ step: string }>();
+type Props = {
+  params: Promise<{
+    step: string;
+  }>;
+};
+
+const SinisterConfirmPage = async ({ params }: Props) => {
+  const { step } = await params;
 
   return (
     <div className="bg-card text-card-foreground flex max-h-[80vh] flex-col items-center gap-5 overflow-auto rounded-xl border p-5 shadow-sm">
@@ -34,7 +37,7 @@ const SinisterConfirmPage = () => {
           </p>
         </div>
 
-        <div className="mt-10 space-y-2">
+        <div className="mt-10 space-x-2">
           <Button
             asChild
             variant="ghost"

@@ -10,7 +10,7 @@ import {
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 
-const blacklist = ["/dashboard/sinister/new"];
+const blacklist = ["/dashboard/sinister/new", "/dashboard/invoice/auto"];
 
 export const TabsNavigation = () => {
   const pathname = usePathname();

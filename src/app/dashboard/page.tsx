@@ -1,5 +1,6 @@
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { BellIcon, UserRoundIcon } from "lucide-react";
+import Link from "next/link";
 
 const DashboardPage = () => {
   return (
@@ -17,7 +18,7 @@ const DashboardPage = () => {
             <p className="font-inter text-primary-foreground text-sm font-semibold">
               Bienvenu(e) sur
               <br />
-              Oremi
+              Oremi Connect
             </p>
           </div>
 
@@ -30,9 +31,12 @@ const DashboardPage = () => {
         <section className="space-y-5">
           <h2 className="text-2xl font-bold">Nos produits d&apos;assurance</h2>
           <div className="grid grid-cols-2 gap-2">
-            <div className="text-background aspect-square max-h-40 w-full rounded-lg bg-[url(/images/auto-bg-img.svg)] bg-cover bg-center bg-no-repeat px-5 py-6 font-medium">
+            <Link
+              href="/dashboard/invoice/auto"
+              className="text-background aspect-square max-h-40 w-full rounded-lg bg-[url(/images/auto-bg-img.svg)] bg-cover bg-center bg-no-repeat px-5 py-6 font-medium"
+            >
               Voiture
-            </div>
+            </Link>
 
             <div className="aspect-square max-h-40 w-full rounded-lg bg-[url(/images/moto-bg-img.svg)] bg-cover bg-center bg-no-repeat px-5 py-6 font-medium">
               Moto

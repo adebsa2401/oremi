@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
+import Link from "next/link";
 
 const SinisterSentPage = () => {
   return (
@@ -24,10 +25,11 @@ const SinisterSentPage = () => {
         </div>
 
         <Button
+          asChild
           size="lg"
           className="mt-10"
         >
-          Ok, j&apos;ai compris
+          <Link href="/dashboard">Ok, j&apos;ai compris</Link>
         </Button>
       </div>
     </div>
