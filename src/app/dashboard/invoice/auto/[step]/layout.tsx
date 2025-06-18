@@ -9,6 +9,7 @@ type Props = {
   vehicleCard: React.ReactNode;
   idCard: React.ReactNode;
   form: React.ReactNode;
+  summary: React.ReactNode;
   confirm: React.ReactNode;
   params: Promise<{
     step: string;
@@ -20,6 +21,7 @@ const AutoInvoiceLayout = async ({
   vehicleCard,
   idCard,
   form,
+  summary,
   confirm,
   params,
 }: Props) => {
@@ -27,7 +29,7 @@ const AutoInvoiceLayout = async ({
 
   const stepIndex = Number(step);
 
-  const stepsNodes = [start, vehicleCard, idCard, form, confirm];
+  const stepsNodes = [start, vehicleCard, idCard, form, summary, confirm];
 
   const numSteps = stepsNodes.length;
 
