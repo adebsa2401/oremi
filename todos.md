@@ -1,6 +1,6 @@
 # Todos
 
-- Refactor list elements
+- Auto invoice recap step
 
 - Home page
 
