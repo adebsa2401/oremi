@@ -45,7 +45,7 @@ const QuizListPage = () => {
           <Link
             key={resource.id}
             href={`/dashboard/quiz/${resource.id}`}
-            className="flex aspect-square w-full flex-col gap-5 rounded-lg px-5 py-6"
+            className="flex size-full flex-col gap-5 rounded-lg px-5 py-6"
             style={{
               backgroundColor: resource.bgColor,
             }}
