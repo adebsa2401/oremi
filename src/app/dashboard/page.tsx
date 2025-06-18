@@ -55,9 +55,12 @@ const DashboardPage = () => {
         <section className="space-y-5">
           <h2 className="text-2xl font-bold">Plus de découverte</h2>
           <div className="grid grid-cols-2 gap-2">
-            <div className="text-background aspect-square max-h-40 w-full rounded-lg bg-[url(/images/learning-bg-img.svg)] bg-cover bg-center bg-no-repeat px-5 py-6 font-medium">
+            <Link
+              href="/dashboard/learning"
+              className="text-background aspect-square max-h-40 w-full rounded-lg bg-[url(/images/learning-bg-img.svg)] bg-cover bg-center bg-no-repeat px-5 py-6 font-medium"
+            >
               J&apos;apprends
-            </div>
+            </Link>
 
             <div className="aspect-square max-h-40 w-full rounded-lg bg-[url(/images/quiz-bg-img.svg)] bg-cover bg-center bg-no-repeat px-5 py-6 font-medium">
               Jeux
