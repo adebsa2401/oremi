@@ -44,17 +44,19 @@ const AutoInvoiceConfirmPage = () => {
         </Fragment>
       ))}
 
-      <div className="space-x-2">
+      <div className="flex flex-wrap-reverse items-center justify-center gap-2">
         <Button
           asChild
           variant="ghost"
           size="lg"
+          className="flex-1"
         >
           <Link href="/dashboard">Annuler</Link>
         </Button>
         <Button
           asChild
           size="lg"
+          className="flex-1"
         >
           <Link href="/dashboard">Oui, j&apos;approuve</Link>
         </Button>
